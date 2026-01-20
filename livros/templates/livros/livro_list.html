@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Livros{% endblock %}
+
+{% block content %}
+<h2>Meus Livros</h2>
+<a href="{% url 'livro_create' %}">Adicionar Livro</a>
+<ul>
+    {% for livro in livros %}
+        <li>
+            {{ livro.titulo }} - {{ livro.autor }}
+            <a href="{% url 'livro_update' livro.pk %}">Editar</a>
+            <a href="{% url 'livro_delete' livro.pk %}">Deletar</a>
+        </li>
+    {% empty %}
+        <li>Nenhum livro cadastrado.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

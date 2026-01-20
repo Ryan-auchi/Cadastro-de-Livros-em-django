@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Deletar Livro{% endblock %}
+
+{% block content %}
+<h2>Deletar Livro</h2>
+<p>Tem certeza que deseja deletar "{{ livro.titulo }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sim, deletar</button>
+</form>
+<a href="{% url 'livro_list' %}">Cancelar</a>
+{% endblock %}
