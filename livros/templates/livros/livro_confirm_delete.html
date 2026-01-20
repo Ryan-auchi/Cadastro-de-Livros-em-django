@@ -3,11 +3,13 @@
 {% block title %}Deletar Livro{% endblock %}
 
 {% block content %}
-<h2>Deletar Livro</h2>
-<p>Tem certeza que deseja deletar "{{ livro.titulo }}"?</p>
-<form method="post">
-    {% csrf_token %}
-    <button type="submit">Sim, deletar</button>
-</form>
-<a href="{% url 'livro_list' %}">Cancelar</a>
+<div class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold mb-4">Deletar Livro</h2>
+    <p class="mb-4">Tem certeza que deseja deletar "<strong>{{ livro.titulo }}</strong>"?</p>
+    <form method="post" class="mb-4">
+        {% csrf_token %}
+        <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">Sim, deletar</button>
+    </form>
+    <a href="{% url 'livro_list' %}" class="text-blue-600 hover:text-blue-800">Cancelar</a>
+</div>
 {% endblock %}

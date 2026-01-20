@@ -7,6 +7,8 @@ from .models import Livro
 from .forms import LivroForm
 
 def login_view(request):
+    if request.user.is_authenticated:
+        return redirect('livro_list')
     if request.method == 'POST':
         username = request.POST['username']
         password = request.POST['password']
@@ -19,6 +21,8 @@ def login_view(request):
     return render(request, 'livros/login.html')
 
 def register_view(request):
+    if request.user.is_authenticated:
+        return redirect('livro_list')
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
         if form.is_valid():

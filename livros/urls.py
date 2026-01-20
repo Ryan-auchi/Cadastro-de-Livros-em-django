@@ -2,8 +2,14 @@ from django.urls import path
 from django.shortcuts import redirect
 from . import views
 
+def home_view(request):
+    if request.user.is_authenticated:
+        return redirect('livro_list')
+    else:
+        return redirect('login')
+
 urlpatterns = [
-    path('', lambda request: redirect('login')),
+    path('', home_view, name='home'),
     path('login/', views.login_view, name='login'),
     path('register/', views.register_view, name='register'),
     path('logout/', views.logout_view, name='logout'),
